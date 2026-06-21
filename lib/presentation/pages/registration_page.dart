@@ -31,18 +31,29 @@ class RegistrationPage extends StatelessWidget {
                     isCensored: state.isCensored,
                   ),
                   SizedBox(height: context.scaleWidth * 40),
-                  ElevatedButton(
-                    onPressed: () => state.actionSubmit(context),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: primaryColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Container(
+                        width: context.sizeWidth,
+                        child: ElevatedButton(
+                          onPressed: () => state.actionSubmit(context),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: primaryColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(Radius.circular(10)),
+                            ),
+                          ),
+                          child: Text(
+                            'Sign Up',
+                            style: fontNormal.copyWith(color: Colors.black),
+                          ),
+                        ),
                       ),
-                    ),
-                    child: Text(
-                      'Sign Up',
-                      style: fontNormal.copyWith(color: Colors.black),
-                    ),
+                      InkWell(
+                        onTap: () => Navigator.pushReplacementNamed(context, '/login'),
+                        child: Text('Do you have account? Click here for login', style: fontMedium,))
+                    ],
                   ),
                 ],
               ),

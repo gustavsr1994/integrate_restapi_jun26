@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get_storage/get_storage.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -11,9 +12,17 @@ class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     super.initState();
+    loadInitialData();
+  }
+
+  void loadInitialData() {
+    GetStorage storage = GetStorage();
+    var token = storage.read('token');
     Future.delayed(
       Duration(seconds: 5),
-      () => Navigator.pushReplacementNamed(context, '/registration'),
+      () => token == null
+          ? Navigator.pushReplacementNamed(context, '/login')
+          : Navigator.pushReplacementNamed(context, '/home'),
     );
   }
 
