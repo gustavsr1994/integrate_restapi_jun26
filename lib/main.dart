@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:integrate_restapi_jun26/presentation/pages/form_user_page.dart';
 import 'package:integrate_restapi_jun26/presentation/pages/home_page.dart';
 import 'package:integrate_restapi_jun26/presentation/pages/registration_page.dart';
 import 'package:integrate_restapi_jun26/presentation/pages/splash_page.dart';
@@ -28,7 +29,8 @@ class MyApp extends StatelessWidget {
         '/registration': (context) => RegistrationPage(),
         '/login': (context) => LoginPage(),
         '/home': (context) => HomePage(),
-
+        '/formUser': (context) => FormUserPage(),
+        
       },
       initialRoute: '/',
     );
